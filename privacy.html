@@ -5,310 +5,277 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | Pace Lodgix</title>
   <meta name="description" content="How Pace Lodgix collects, uses, protects and shares personal information, for property owners using our vacation rental property management software and for the guests who book through it.">
-  <!-- No .html. The Worker's asset handler 307-redirects /privacy.html to
-       /privacy, so the extensionless URL is the only one that answers 200 and
-       therefore the only one that can be canonical. Pointing this at
-       /privacy.html made the canonical a redirect, Google then files the page
-       under "Page with redirect" instead of indexing it. Keep this in step
-       with sitemap.xml, which lists the same extensionless URLs. -->
+  <!-- No .html: the site redirects /privacy.html to /privacy, and only the address
+       that answers directly can be canonical. Keep in step with sitemap.xml. -->
   <link rel="canonical" href="https://pacelodgix.com/privacy">
+  <meta name="theme-color" content="#FDFAF0">
   <meta name="robots" content="index, follow">
-
-  <!-- Favicon is the --primary silhouette, not the white render: browser tabs
-       are light in both themes and the white mark vanished against them.
-       apple-touch-icon is the reverse (white on --primary-dark) and is flat
-       opaque on purpose, iOS discards alpha and would matte it onto black. -->
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
   <link rel="icon" href="assets/logo-256.png" sizes="256x256">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <!-- Type: Fraunces for display, Inter for everything else.
-       The APP uses Manrope for headings; the marketing site deliberately does
-       not. Fraunces is a variable serif with an optical-size axis (opsz 9-144):
-       set large, it takes on high contrast and flared, editorial detail that
-       reads genuinely premium; set small it would still hold, but it stays
-       display-only on purpose, anything under ~1.4rem is Inter. `opsz` is
-       driven automatically by font-optical-sizing (see styles.css), so a
-       3.7rem H1 and a 1.15rem H3 each get the right cut with no manual
-       switching.
-
-       SELF-HOSTED. The two preconnects and the fonts.googleapis.com
-       stylesheet that used to sit here are gone, see the type block at the
-       top of styles.css for why. Nothing on this page now touches a third
-       party before it paints.
-
-       These three preloads are the fonts that paint above the fold: the
-       headline's roman and italic cuts, and Inter for everything else. They
-       are declared here rather than left to styles.css because a browser only
-       discovers an @font-face src AFTER it has downloaded and parsed the
-       stylesheet, which is exactly the delay that makes text flash unstyled.
-       `crossorigin` is required on font preloads even for same-origin files,
-       fonts are always fetched in CORS mode, and without it the browser
-       fetches the file a second time.
-       Only preload what is genuinely above the fold. This page preloads two
-       rather than three: the legal pages set no display italic, so pulling
-       the italic cut here would be ~80KB fetched and never drawn. -->
-  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-
-  <!-- Restores a previous dismissal of the beta bar before first paint, see
-       the matching note in index.html. -->
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="legal.css">
   <script>try{if(localStorage.getItem('pl-beta-dismissed')==='1')document.documentElement.classList.add('beta-off');}catch(e){}</script>
 </head>
 <body>
-
-<a class="skip-link" href="#top">Skip to content</a>
-
-<div class="beta-bar" id="betaBar" role="region" aria-label="Product status">
-  <span class="beta-chip">Beta</span>
-  <p class="beta-text">
-    <span class="beta-full">Pace Lodgix is live and in active beta. Early users get direct support from the founder.</span>
-    <span class="beta-short">Live in beta. Founder support included.</span>
-  </p>
-  <a class="beta-cta" href="index.html#cta">Talk to us <span aria-hidden="true">&rarr;</span></a>
-  <button class="beta-close" id="betaClose" type="button" aria-label="Dismiss beta notice">&times;</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-calendar-event" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" /> <path d="M16 3l0 4" /> <path d="M8 3l0 4" /> <path d="M4 11l16 0" /> <path d="M8 15h2v2h-2l0 -2" /></symbol><symbol id="i-file-invoice" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 7l1 0" /> <path d="M9 13l6 0" /> <path d="M13 17l2 0" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /> <path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /> <path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /> <path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /></symbol><symbol id="i-mail-fast" viewBox="0 0 24 24"><path d="M3 7h3" /> <path d="M3 11h2" /> <path d="M9.02 8.801l-.6 6a2 2 0 0 0 1.99 2.199h7.98a2 2 0 0 0 1.99 -1.801l.6 -6a2 2 0 0 0 -1.99 -2.199h-7.98a2 2 0 0 0 -1.99 1.801" /> <path d="M9.8 7.5l2.982 3.28a3 3 0 0 0 4.238 .202l3.28 -2.982" /></symbol><symbol id="i-users-group" viewBox="0 0 24 24"><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" /> <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M17 10h2a2 2 0 0 1 2 2v1" /> <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M3 13v-1a2 2 0 0 1 2 -2h2" /></symbol></svg>
+<div class="beta" id="beta">
+  <div class="wrap">
+    <span class="tag">Early access</span>
+    <span class="long">Early plans carry founding operator pricing, and support comes straight from the founder.</span>
+    <span class="short">You get founder support.</span>
+    <a href="index.html#cta">Talk to us &rarr;</a>
+    <button type="button" aria-label="Close" onclick="document.documentElement.classList.add('beta-off');try{localStorage.setItem('pl-beta-dismissed','1')}catch(e){}">&times;</button>
+  </div>
 </div>
 
-<!-- Solid nav: this page has no dark hero for the transparent nav to sit over,
-     and it doesn't load scroll.js, so .nav-solid pins the "stuck" look. -->
-<header class="nav nav-solid">
-  <!-- This bar is .nav-solid, cream for the whole page, never transparent,
-       so it takes only the --primary artwork. No white copy, no swap pair:
-       the cross-fade on index.html exists for a bar that changes state, and
-       this one cannot. -->
-  <a class="nav-brand" href="index.html" aria-label="Pace Lodgix, home">
-    <img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="34" decoding="async">
-    <img class="brand-word" src="assets/wordmark-forest.png" alt="" width="102" height="20" decoding="async">
-  </a>
-  <nav class="nav-links">
-    <a href="index.html#features">Features</a>
-    <a href="index.html#pricing">Pricing</a>
-    <a href="index.html#faq">FAQ</a>
-  </nav>
-  <!-- Sign in was present on index.html's nav and missing here, so the bar
-       lost an item between pages. Same bar, same items, same order. -->
-  <a class="nav-signin" href="https://app.pacelodgix.com/">Sign in</a>
-  <a class="btn btn-accent nav-cta" href="index.html#cta">Schedule a Demo</a>
-
-  <!-- Mobile menu, same control, same behaviour and the same three
-       destinations this bar carries on desktop. See the longer note on
-       index.html; the panel is inert until nav.js opens it. -->
-  <button class="nav-toggle" id="navToggle" type="button"
-          aria-label="Menu" aria-expanded="false" aria-controls="navPanel">
-    <span class="nav-burger" aria-hidden="true"></span>
-  </button>
-
-  <div class="nav-panel" id="navPanel" inert>
-    <nav class="nav-panel-links" aria-label="Sections">
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Pace Lodgix home">
+      <img class="mark" src="assets/logo-mark.png" alt="" width="40" height="34">
+      <img class="word" src="assets/wordmark-forest.png" alt="Pace Lodgix" width="92" height="18">
+    </a>
+    <nav class="nav" aria-label="Main">
       <a href="index.html#features">Features</a>
+      <a href="index.html#showcase">Product</a>
+      <a href="index.html#automation">Automation</a>
       <a href="index.html#pricing">Pricing</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
-    <a class="nav-panel-signin" href="https://app.pacelodgix.com/">Sign in</a>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost login" href="https://app.pacelodgix.com/">Sign in</a>
+      <a class="btn btn-primary" href="https://app.pacelodgix.com/">Start free trial</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <a href="index.html#features"><span class="bi"><svg aria-hidden="true"><use href="#i-calendar-event"/></svg></span>Features</a>
+      <a href="index.html#showcase"><span class="bi"><svg aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span>Product</a>
+      <a href="index.html#automation"><span class="bi"><svg aria-hidden="true"><use href="#i-mail-fast"/></svg></span>Automation</a>
+      <a href="index.html#pricing"><span class="bi"><svg aria-hidden="true"><use href="#i-file-invoice"/></svg></span>Pricing</a>
+      <a href="index.html#faq"><span class="bi"><svg aria-hidden="true"><use href="#i-users-group"/></svg></span>FAQ</a>
+      <a class="btn btn-ghost" href="https://app.pacelodgix.com/">Sign in</a>
+    </div>
   </div>
 </header>
 
-<main id="top" tabindex="-1">
+<main id="top">
 <article class="legal">
+<header class="legal-head">
+  <p class="eyebrow">Legal</p>
+  <h1>Privacy Policy</h1>
+  <p class="legal-meta"><span><b>Effective date:</b> 10 August 2026</span><span><b>Last updated:</b> 30 December 2026</span></p>
+</header>
 
-  <header class="legal-head">
-    <p class="eyebrow">Legal</p>
-    <h1>Privacy Policy</h1>
-    <p class="legal-meta"><strong>Effective date:</strong> 10 August 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> 24 August 2026</p>
-  </header>
+<p>This Privacy Policy explains how <strong>Pace Lodgix</strong> (&ldquo;Pace Lodgix,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, discloses, and protects personal information when you use our property and booking management platform (the &ldquo;Service&rdquo;), our website at <a href="https://pacelodgix.com">pacelodgix.com</a>, and any related pages, including the public booking pages and websites of our customers.</p>
+<p>Pace Lodgix is operated by <strong>Charlene Pace</strong>, a sole proprietor based in Sta. Rosa City, Laguna, Philippines. We are committed to handling personal information responsibly and in accordance with the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong>, its Implementing Rules and Regulations, and issuances of the National Privacy Commission (NPC).</p>
+<nav class="legal-toc" aria-label="Table of contents">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="#roles">Our two roles &amp; who this covers</a></li>
+    <li><a href="#collect">Information we collect</a></li>
+    <li><a href="#use">How we use information</a></li>
+    <li><a href="#bases">Legal bases for processing</a></li>
+    <li><a href="#guests">Guest data &amp; our customers</a></li>
+    <li><a href="#cookies">Cookies &amp; local storage</a></li>
+    <li><a href="#share">How we share information</a></li>
+    <li><a href="#processors">Service providers</a></li>
+    <li><a href="#retention">Data retention</a></li>
+    <li><a href="#security">How we protect data</a></li>
+    <li><a href="#transfers">International transfers</a></li>
+    <li><a href="#rights">Your privacy rights</a></li>
+    <li><a href="#children">Children</a></li>
+    <li><a href="#changes">Changes to this policy</a></li>
+    <li><a href="#contact">How to contact us</a></li>
+  </ol>
+</nav>
 
-  <p>This Privacy Policy explains how <strong>Pace Lodgix</strong> (&ldquo;Pace Lodgix,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, discloses, and protects personal information when you use our property and booking management platform (the &ldquo;Service&rdquo;), our website at <a href="https://pacelodgix.com">pacelodgix.com</a>, and any related pages, including public guest booking pages served by our customers.</p>
+<h2 id="roles"><span class="num">1</span>Our two roles &amp; who this covers</h2>
+<p>Pace Lodgix acts in two different capacities, and it matters which one applies to you:</p>
+<ul>
+  <li><strong>As a data controller</strong>: for information about the property owners, managers, and staff who register for and use the Service (our &ldquo;Customers&rdquo;), and for visitors to our marketing website. Here we decide how and why the data is processed, and this policy governs that processing.</li>
+  <li><strong>As a data processor</strong>: for the guest and booking information that our Customers enter into, or receive through, their own accounts (&ldquo;Customer Data&rdquo;). In this case the Customer is the data controller. We process that information only on their behalf and under their instructions. If you are a <strong>guest</strong> who booked a stay, the business you booked with is responsible for your information. Please see <a href="#guests">Section 5</a>.</li>
+</ul>
 
-  <p>Pace Lodgix is operated by <strong>Charlene Pace</strong>, a sole proprietor based in Sta. Rosa City, Laguna, Philippines. We are committed to handling personal information responsibly and in accordance with the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong>, its Implementing Rules and Regulations, and issuances of the National Privacy Commission (NPC).</p>
+<h2 id="collect"><span class="num">2</span>Information we collect</h2>
+<h3>a. Information you provide directly</h3>
+<ul>
+  <li><strong>Account &amp; profile:</strong> email address, name where provided, password (stored only as a secure hash), and the role you hold within a business.</li>
+  <li><strong>Google sign-in:</strong> if you choose Continue with Google, we receive your basic Google profile (name, email address, and profile picture) to create your account and sign you in. We do not receive your Google password and have no access to your Gmail, contacts, or files.</li>
+  <li><strong>Team invitations:</strong> the email address and role of each person an owner invites.</li>
+  <li><strong>Business information:</strong> your business name, logo, contact details, property details and photos, currency, tax settings, policies, payment instructions for guests, social links, and other settings you add.</li>
+  <li><strong>Demo requests:</strong> the name, email, business name, and number of units you submit through the form on our website.</li>
+  <li><strong>Subscription &amp; billing:</strong> the plan you chose, the period it covers, the amount and currency, the date and status of each payment, and a reference number from our payment provider. <strong>We do not collect or store your card number, expiry date, CVV, or your GCash or Maya credentials.</strong> Those are entered on the payment provider's own secure checkout page and are held by them, not by us. See <a href="#processors">Section 8</a>. Our provider may share a limited receipt record with us (such as your name, email, the last four digits of a card, and the payment method used) so we can identify your payment.</li>
+  <li><strong>Support messages:</strong> your name, email, message, any screenshot you attach, and your browser and device type, so we can look into the issue.</li>
+</ul>
+<h3>b. Customer Data entered into the Service</h3>
+<p>We process the following as a processor on the Customer's behalf (see <a href="#roles">Section 1</a>):</p>
+<ul>
+  <li>Guest names, phone numbers, email addresses, stay dates, number of guests, and special requests;</li>
+  <li>Payment amounts, dates, methods, and reference numbers, and proof of payment images uploaded by the guest or the business;</li>
+  <li>Invoices, ledger entries, receipts, and copies of the emails sent to guests;</li>
+  <li>Guest marketing preferences, and the people who asked to receive offers; and</li>
+  <li>Reservation dates, and any short description included, from calendars the Customer connects.</li>
+</ul>
+<h3>c. Information collected automatically</h3>
+<ul>
+  <li><strong>Technical &amp; usage data:</strong> IP address, browser type, device and operating system, pages requested, and timestamps, used to operate, secure, and improve the Service.</li>
+  <li><strong>Error reports:</strong> when something fails in the app, a technical report is sent to our error monitoring provider. We remove your user details and the page address before it is sent.</li>
+  <li><strong>Activity log:</strong> actions taken within an account (who did what, and when) are recorded for security and accountability.</li>
+  <li><strong>Campaign results:</strong> whether a marketing email was delivered and whether a link in it was selected, shown to the business that sent it.</li>
+  <li><strong>Browser storage:</strong> see <a href="#cookies">Section 6</a>.</li>
+</ul>
 
-  <nav class="legal-toc" aria-label="Table of contents">
-    <h2>On this page</h2>
-    <ol>
-      <li><a href="#roles">Our two roles &amp; who this covers</a></li>
-      <li><a href="#collect">Information we collect</a></li>
-      <li><a href="#use">How we use information</a></li>
-      <li><a href="#bases">Legal bases for processing</a></li>
-      <li><a href="#guests">Guest data &amp; our customers</a></li>
-      <li><a href="#cookies">Cookies &amp; local storage</a></li>
-      <li><a href="#share">How we share information</a></li>
-      <li><a href="#processors">Service providers</a></li>
-      <li><a href="#retention">Data retention</a></li>
-      <li><a href="#security">How we protect data</a></li>
-      <li><a href="#transfers">International transfers</a></li>
-      <li><a href="#rights">Your privacy rights</a></li>
-      <li><a href="#children">Children</a></li>
-      <li><a href="#changes">Changes to this policy</a></li>
-      <li><a href="#contact">How to contact us</a></li>
-    </ol>
-  </nav>
+<h2 id="use"><span class="num">3</span>How we use information</h2>
+<p>We use the information described above to:</p>
+<ul>
+  <li>Provide, operate, maintain, and secure the Service and your account;</li>
+  <li>Authenticate users, enforce access by role, and keep each business's data separate;</li>
+  <li>Send service messages, such as account, security, and booking emails, updates inside the app, and announcements about the Service;</li>
+  <li>Send guest emails and, where a guest has agreed, marketing emails on behalf of our Customers;</li>
+  <li>Respond to your demo requests, enquiries, and support messages;</li>
+  <li>Monitor, troubleshoot, and improve performance, reliability, and features;</li>
+  <li>Detect, prevent, and investigate fraud, abuse, and security incidents; and</li>
+  <li>Comply with legal obligations and enforce our <a href="terms.html">Terms of Service</a>.</li>
+</ul>
+<p>We do <strong>not</strong> sell your personal information, and we do not use Customer Data to build advertising profiles.</p>
 
-  <h2 id="roles"><span class="legal-num">1</span>Our two roles &amp; who this covers</h2>
-  <p>Pace Lodgix acts in two different capacities, and it matters which one applies to you:</p>
-  <ul>
-    <li><strong>As a data controller</strong>: for information about the property owners, managers, and staff who register for and use the Service (our &ldquo;Customers&rdquo;), and for visitors to our marketing website. Here we decide how and why the data is processed, and this policy governs that processing.</li>
-    <li><strong>As a data processor</strong>: for the guest and booking information that our Customers enter into, or receive through, their own accounts (&ldquo;Customer Data&rdquo;). In this case the Customer is the data controller; we process that information only on their behalf and under their instructions. If you are a <strong>guest</strong> who booked a stay, the business you booked with is responsible for your information &mdash; please see <a href="#guests">Section 5</a>.</li>
-  </ul>
+<h2 id="bases"><span class="num">4</span>Legal bases for processing</h2>
+<p>Under the Data Privacy Act, we rely on one or more of the following bases, depending on the context:</p>
+<ul>
+  <li><strong>Contract:</strong> to provide the Service you signed up for;</li>
+  <li><strong>Consent:</strong> where you have given it, such as for certain communications (which you may withdraw at any time);</li>
+  <li><strong>Legitimate interests:</strong> to secure, maintain, and improve the Service, provided these do not override your rights; and</li>
+  <li><strong>Legal obligation:</strong> where processing is required by law.</li>
+</ul>
 
-  <h2 id="collect"><span class="legal-num">2</span>Information we collect</h2>
+<h2 id="guests"><span class="num">5</span>Guest data &amp; our customers</h2>
+<p>If you are a <strong>guest</strong> and you submitted a booking through a booking page or website powered by Pace Lodgix (for example, an address starting with <em>stay.pacelodgix.com</em>), the information you provided is collected by the <strong>business you booked with</strong>. That business is the data controller for your information.</p>
+<ul>
+  <li><strong>What the booking form collects:</strong> your name, phone number, email address, stay details, special requests, and, if you report a payment, the amount, reference number, and proof of payment image.</li>
+  <li><strong>Proof of payment images</strong> are kept in private storage. They are available to the owner and managers of the business you booked with.</li>
+  <li><strong>Offers are optional.</strong> You receive marketing emails only if you agreed to them, and every one carries an unsubscribe link. Emails about your booking are sent whether or not you agreed to offers.</li>
+  <li><strong>Your privacy rights:</strong> to access, correct, or delete your booking information, please contact the business you booked with.</li>
+  <li>If you are unsure who to contact, email <a href="mailto:privacy@pacelodgix.com">privacy@pacelodgix.com</a> and we will help route your request to the responsible business.</li>
+</ul>
 
-  <h3>a. Information you provide directly</h3>
-  <ul>
-    <li><strong>Account &amp; profile:</strong> name, email address, password (stored only as a secure hash), and the role you hold within a business.</li>
-    <li><strong>Business information:</strong> your business name, logo, contact details, currency, tax settings, policies, social links, and other configuration you add in Settings.</li>
-    <li><strong>Demo &amp; contact requests:</strong> the name, email, business name, and number of units you submit through our request or contact forms.</li>
-    <li><strong>Subscription &amp; billing:</strong> the plan you chose, your billing cycle, the amount and currency, the date and status of each payment, and a reference number from our payment provider. <strong>We do not collect or store your card number, expiry date, CVV, or your GCash or Maya credentials.</strong> Those are entered on the payment provider's own secure checkout page and are held by them, not by us &mdash; see <a href="#processors">Section 8</a>. Our provider may share a limited receipt record with us (such as your name, email, the last four digits of a card, and the payment method used) so we can identify your payment and issue your invoice.</li>
-    <li><strong>Support communications:</strong> the contents of messages you send us.</li>
-  </ul>
+<h2 id="cookies"><span class="num">6</span>Cookies &amp; local storage</h2>
+<p>Pace Lodgix uses a minimal set of browser storage, focused on making the Service work rather than on tracking:</p>
+<ul>
+  <li><strong>Strictly necessary:</strong> your signed-in session and the business you are working in are stored in your browser. Cloudflare may also set a security cookie to tell visitors apart from automated traffic.</li>
+  <li><strong>Preferences:</strong> your appearance mode (Light, Night Dim, or Auto), dismissed notices, updates you have already seen, Dashboard notes, and similar choices are stored on your own device.</li>
+  <li><strong>App files:</strong> the app keeps a copy of its own files on your device so it opens quickly and can be installed.</li>
+  <li><strong>Advertising:</strong> we do <strong>not</strong> use advertising cookies, tracking pixels, retargeting tags, or cross-site advertising tools on this website or in the Service. We do not track you across other websites.</li>
+  <li><strong>Visitor measurement:</strong> we use Cloudflare Web Analytics on our marketing website to count page views and see which pages and referring links are useful. It is <strong>cookie-free</strong>, stores nothing on your device, and does not follow you to other websites.</li>
+  <li><strong>Content from other providers:</strong> the app and our customers' booking pages load fonts from Google, and a booking website may show a Google map. Videos on our website load from YouTube only after you select play. These providers receive your IP address and browser type when their content loads.</li>
+</ul>
+<p>You can clear this storage through your browser at any time, though doing so will sign you out and reset your preferences.</p>
 
-  <h3>b. Customer Data you enter into the Service</h3>
-  <p>In the ordinary course of using Pace Lodgix, our Customers store operational data such as property details and rates, reservations, guest names and contact details, payment amounts and status, invoices, ledger entries, and calendar information imported from third-party platforms. We process this data as a processor on the Customer's behalf (see <a href="#roles">Section 1</a>).</p>
+<h2 id="share"><span class="num">7</span>How we share information</h2>
+<p>We share personal information only in these circumstances:</p>
+<ul>
+  <li><strong>Service providers</strong> who host and support the Service on our behalf. See <a href="#processors">Section 8</a>;</li>
+  <li><strong>Within your business:</strong> team members you invite can see account data according to their role. Staff see cleaning jobs only;</li>
+  <li><strong>Pages you publish:</strong> the business and property details on your booking page and website are public;</li>
+  <li><strong>Legal &amp; safety:</strong> where required by law, regulation, legal process, or a valid government request, or to protect the rights, safety, and property of Pace Lodgix, our users, or the public;</li>
+  <li><strong>Business transfers:</strong> in connection with a merger, acquisition, or sale of assets, subject to this policy; and</li>
+  <li><strong>With your direction or consent:</strong> for example, when you connect a third-party calendar such as Airbnb or Booking.com.</li>
+</ul>
 
-  <h3>c. Information collected automatically</h3>
-  <ul>
-    <li><strong>Technical &amp; usage data:</strong> IP address, browser type, device and operating system, pages viewed, and timestamps &mdash; used to operate, secure, and improve the Service.</li>
-    <li><strong>Local storage:</strong> your login session (JWT) and your appearance preference (Light / Night Dim / Auto) are stored in your browser's local storage on your own device. See <a href="#cookies">Section 6</a>.</li>
-    <li><strong>Audit logs:</strong> actions taken within an account (who did what, and when) are recorded to an activity log for security and accountability.</li>
-  </ul>
+<h2 id="processors"><span class="num">8</span>Service providers</h2>
+<p>We rely on a small number of trusted providers to run the Service. Each processes data only as needed to provide its service:</p>
+<ul>
+  <li><strong>Supabase:</strong> database, file storage, sign-in, and backend hosting. Our database is hosted in Singapore.</li>
+  <li><strong>Cloudflare:</strong> website and application hosting, content delivery, security, and visitor measurement.</li>
+  <li><strong>Resend:</strong> email delivery, for booking emails, invoices, team invitations, account emails, and marketing campaigns.</li>
+  <li><strong>Google:</strong> optional sign-in, fonts, and maps.</li>
+  <li><strong>Sentry:</strong> error monitoring for the app.</li>
+  <li><strong>PayMongo:</strong> subscription checkout and payment processing. When you pay for a plan, you are taken to PayMongo's own checkout page and your card or e-wallet details are submitted directly to them. They act as an independent controller of that payment data under their <a href="https://www.paymongo.com/privacy" target="_blank" rel="noopener">privacy policy</a>, and they return to us only the limited receipt record described in <a href="#collect">Section 2(a)</a>.</li>
+  <li><strong>Formspree:</strong> delivery of demo requests from our website.</li>
+  <li><strong>Calendar platforms:</strong> Airbnb, Booking.com, Agoda, and similar services, where a Customer chooses to connect them. The calendar link we share with them carries booked and blocked dates.</li>
+  <li><strong>Messenger and WhatsApp:</strong> if you choose to chat with us there, Meta's own privacy policy applies to that conversation.</li>
+</ul>
+<p>Some of these providers process or store data outside the Philippines. See <a href="#transfers">Section 11</a>.</p>
 
-  <h2 id="use"><span class="legal-num">3</span>How we use information</h2>
-  <p>We use the information described above to:</p>
-  <ul>
-    <li>Provide, operate, maintain, and secure the Service and your account;</li>
-    <li>Authenticate users and enforce access controls and tenant isolation;</li>
-    <li>Send transactional and service messages (e.g. account, security, and booking-related notifications);</li>
-    <li>Respond to your demo requests, enquiries, and support tickets;</li>
-    <li>Monitor, troubleshoot, and improve performance, reliability, and features;</li>
-    <li>Detect, prevent, and investigate fraud, abuse, and security incidents; and</li>
-    <li>Comply with legal obligations and enforce our <a href="terms.html">Terms of Service</a>.</li>
-  </ul>
-  <p>We do <strong>not</strong> sell your personal information, and we do not use Customer Data to build advertising profiles.</p>
+<h2 id="retention"><span class="num">9</span>Data retention</h2>
+<p>We keep personal information only for as long as necessary for the purposes described in this policy:</p>
+<ul>
+  <li><strong>Account and Customer Data</strong>, including bookings and proof of payment, is retained for the life of your account and for a reasonable period afterward, unless you ask us to delete it sooner or the law requires longer retention (for example, tax and accounting records).</li>
+  <li><strong>Copies of guest emails</strong> kept with a booking are deleted automatically after 12 months.</li>
+  <li><strong>Updates in the app's notification list</strong> are deleted automatically after 90 days.</li>
+  <li><strong>Unsubscribe records</strong> are kept so that a person who opted out is not emailed again.</li>
+  <li><strong>Demo requests and support messages</strong> are retained for as long as needed to respond and follow up.</li>
+  <li><strong>Subscription and payment records</strong> are retained for as long as Philippine tax and accounting law requires, which can be up to ten (10) years. A billing record may therefore outlive a deletion request covering your other data.</li>
+  <li><strong>Activity logs</strong> are retained to support security and accountability.</li>
+</ul>
+<p>When data is no longer needed, we delete or anonymise it. Some records deleted within the Service are first hidden and kept for audit purposes before permanent removal.</p>
 
-  <h2 id="bases"><span class="legal-num">4</span>Legal bases for processing</h2>
-  <p>Under the Data Privacy Act, we rely on one or more of the following bases, depending on the context:</p>
-  <ul>
-    <li><strong>Contract</strong> &mdash; to provide the Service you signed up for;</li>
-    <li><strong>Consent</strong> &mdash; where you have given it, such as for certain communications (which you may withdraw at any time);</li>
-    <li><strong>Legitimate interests</strong> &mdash; to secure, maintain, and improve the Service, provided these do not override your rights; and</li>
-    <li><strong>Legal obligation</strong> &mdash; where processing is required by law.</li>
-  </ul>
+<h2 id="security"><span class="num">10</span>How we protect data</h2>
+<p>We apply organisational and technical safeguards appropriate to the sensitivity of the data, including:</p>
+<ul>
+  <li><strong>Separation between businesses</strong>, enforced in the database itself, so each business can reach only its own records;</li>
+  <li><strong>Private storage</strong> for proof of payment and support screenshots, opened through links that expire;</li>
+  <li>Encryption of data in transit (HTTPS/TLS), and passwords stored only as secure hashes;</li>
+  <li>Access by role, and an activity log within each account; and</li>
+  <li>Reputable, security-focused infrastructure providers.</li>
+</ul>
+<p>No method of transmission or storage is completely secure, and we cannot guarantee absolute security. If we become aware of a personal data breach that is likely to give rise to serious harm, we will notify the National Privacy Commission and affected individuals as required by law.</p>
 
-  <h2 id="guests"><span class="legal-num">5</span>Guest data &amp; our customers</h2>
-  <p>If you are a <strong>guest</strong> and you submitted a booking through a public booking page (for example, a link ending in <em>book.html?tenant=&hellip;</em>), the personal information you provided &mdash; such as your name, contact details, and stay dates &mdash; is collected by the <strong>business you booked with</strong>, not by Pace Lodgix directly. That business is the data controller for your information.</p>
-  <ul>
-    <li>To exercise your privacy rights over your booking information, please contact the business you booked with.</li>
-    <li>Pace Lodgix processes that data only to provide the platform to that business, and under our agreement with them.</li>
-    <li>If you are unsure who to contact, you may reach us at <a href="mailto:privacy@pacelodgix.com">privacy@pacelodgix.com</a> and we will help route your request to the responsible business.</li>
-  </ul>
+<h2 id="transfers"><span class="num">11</span>International transfers</h2>
+<p>Our database is hosted in Singapore, and some of our service providers operate in the United States and other countries. Your information may therefore be processed or stored outside the Philippines. Where this happens, we take steps to ensure your information continues to be protected consistent with the Data Privacy Act, including through the contractual and security commitments of our providers.</p>
 
-  <h2 id="cookies"><span class="legal-num">6</span>Cookies &amp; local storage</h2>
-  <p>Pace Lodgix uses a minimal set of browser storage mechanisms, focused on making the Service work rather than on tracking:</p>
-  <ul>
-    <li><strong>Strictly necessary:</strong> your authenticated session, stored in local storage, keeps you signed in.</li>
-    <li><strong>Preferences:</strong> your appearance mode (Light / Night Dim / Auto), and whether you have dismissed the beta notice on our website, are stored per device and are not tied to your identity.</li>
-    <li><strong>Advertising:</strong> we do <strong>not</strong> use advertising cookies, tracking pixels, retargeting tags, or cross-site advertising tools on this website or in the Service. We do not track you across other websites.</li>
-    <li><strong>Visitor measurement:</strong> we use Cloudflare Web Analytics on our marketing website to count page views and see which pages and referring links are useful. It is <strong>cookie-free</strong> and stores nothing on your device: no cookie, no local storage entry, no identifier, and no fingerprinting. It does not follow you to other websites and cannot be used to identify you, which is why it is not subject to a consent banner.</li>
-    <li><strong>Content delivery:</strong> our marketing website loads an animation library (GSAP) from Cloudflare's public content delivery network. As part of delivering that file, Cloudflare receives your IP address and browser type. It is not used to identify or profile you. Our fonts are served from our own domain and are not requested from any third party.</li>
-  </ul>
-  <p>You can clear this storage through your browser at any time, though doing so will sign you out and reset your preferences.</p>
+<h2 id="rights"><span class="num">12</span>Your privacy rights</h2>
+<p>Subject to applicable law, and in particular the Data Privacy Act, you have the right to:</p>
+<ul>
+  <li>Be <strong>informed</strong> about how your personal data is processed;</li>
+  <li><strong>Access</strong> the personal data we hold about you;</li>
+  <li>Request <strong>correction</strong> of inaccurate or outdated data;</li>
+  <li>Object to processing, or request <strong>erasure or blocking</strong> where permitted;</li>
+  <li><strong>Data portability:</strong> obtain a copy of certain data in a usable format;</li>
+  <li>Withdraw consent where processing is based on consent;</li>
+  <li>Claim <strong>damages</strong> where the law provides for them; and</li>
+  <li>Lodge a complaint with the <strong>National Privacy Commission</strong> (<a href="https://www.privacy.gov.ph">privacy.gov.ph</a>).</li>
+</ul>
+<p>To exercise any of these rights, including deletion of your account, contact us using the details in <a href="#contact">Section 15</a>. We may need to verify your identity before acting on a request. If your request relates to booking data held by a business you booked with, please see <a href="#guests">Section 5</a>.</p>
 
-  <h2 id="share"><span class="legal-num">7</span>How we share information</h2>
-  <p>We share personal information only in these circumstances:</p>
-  <ul>
-    <li><strong>Service providers (sub-processors)</strong> who host and support the Service on our behalf &mdash; see <a href="#processors">Section 8</a>;</li>
-    <li><strong>Within your business</strong> &mdash; team members you invite can see shared account data according to their role;</li>
-    <li><strong>Legal &amp; safety</strong> &mdash; where required by law, regulation, legal process, or a valid government request, or to protect the rights, safety, and property of Pace Lodgix, our users, or the public;</li>
-    <li><strong>Business transfers</strong> &mdash; in connection with a merger, acquisition, or sale of assets, subject to this policy; and</li>
-    <li><strong>With your direction or consent</strong> &mdash; for example, when you connect a third-party calendar (Airbnb, Booking.com, etc.).</li>
-  </ul>
+<h2 id="children"><span class="num">13</span>Children</h2>
+<p>The Service is intended for businesses and adults. It is not directed at children, and we do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us so we can remove it.</p>
 
-  <h2 id="processors"><span class="legal-num">8</span>Service providers</h2>
-  <p>We rely on a small number of trusted infrastructure providers to run the Service. Each processes data only as needed to provide its service to us:</p>
-  <ul>
-    <li><strong>Supabase</strong> &mdash; database, authentication, and backend hosting.</li>
-    <li><strong>Cloudflare</strong> &mdash; website and application hosting, content delivery, and security.</li>
-    <li><strong>Resend</strong> &mdash; transactional email delivery, for sending booking confirmations, invoices, team invitations, and account emails on our behalf.</li>
-    <li><strong>PayMongo</strong> &mdash; subscription checkout and payment processing. When you subscribe, you are taken to PayMongo's own hosted checkout page and your card or e-wallet details are submitted directly to them. They act as an independent controller of that payment data under their <a href="https://www.paymongo.com/privacy" target="_blank" rel="noopener">privacy policy</a>, and they return to us only the limited receipt record described in <a href="#collect">Section 2(a)</a>.</li>
-    <li><strong>Calendar platforms</strong> &mdash; Airbnb, Booking.com, and similar services, where a Customer chooses to connect them via iCal.</li>
-  </ul>
-  <p>Some of these providers may process or store data outside the Philippines &mdash; see <a href="#transfers">Section 11</a>.</p>
+<h2 id="changes"><span class="num">14</span>Changes to this policy</h2>
+<p>We may update this Privacy Policy from time to time. When we do, we will revise the &ldquo;Last updated&rdquo; date above and, for material changes, provide a more prominent notice by email or within the Service. Your continued use of the Service after an update means you accept the revised policy.</p>
 
-  <h2 id="retention"><span class="legal-num">9</span>Data retention</h2>
-  <p>We keep personal information only for as long as necessary for the purposes described in this policy:</p>
-  <ul>
-    <li><strong>Account and Customer Data</strong> is retained for the life of your account and for a reasonable period afterward, unless you ask us to delete it sooner or the law requires longer retention (for example, tax and accounting records).</li>
-    <li><strong>Demo and contact form submissions</strong> are retained for as long as needed to respond and follow up.</li>
-    <li><strong>Subscription and payment records</strong> are retained for at least ten (10) years from the close of the taxable year, because Philippine tax and accounting law requires us to keep books of account and supporting records for that period. This means a billing record may outlive a deletion request covering your other data.</li>
-    <li><strong>Audit logs</strong> are retained to support security and accountability.</li>
-  </ul>
-  <p>When data is no longer needed, we delete or anonymise it. Note that some deletions within the Service are &ldquo;soft&rdquo; deletes retained for audit purposes before permanent removal.</p>
+<h2 id="contact"><span class="num">15</span>How to contact us</h2>
+<p>For privacy questions, requests, or concerns, contact:</p>
+<ul>
+  <li><strong>Pace Lodgix</strong>, operated by Charlene Pace, sole proprietor</li>
+  <li>Data Protection Officer: <strong>Charlene Pace</strong>, Owner</li>
+  <li>Email: <a href="mailto:privacy@pacelodgix.com">privacy@pacelodgix.com</a></li>
+  <li>Address: Sta. Rosa City, Laguna, Philippines</li>
+</ul>
 
-  <h2 id="security"><span class="legal-num">10</span>How we protect data</h2>
-  <p>We apply organisational and technical safeguards appropriate to the sensitivity of the data, including:</p>
-  <ul>
-    <li><strong>Row-Level Security</strong> in the database, so each business's data is isolated and every query is checked server-side;</li>
-    <li>Encryption of data in transit (HTTPS/TLS) and passwords stored only as secure hashes;</li>
-    <li>Role-based access controls and audit logging within accounts; and</li>
-    <li>Reliance on reputable, security-focused infrastructure providers.</li>
-  </ul>
-  <p>No method of transmission or storage is completely secure, and we cannot guarantee absolute security. If we become aware of a personal data breach that is likely to give rise to serious harm, we will notify the National Privacy Commission and affected individuals as required by law.</p>
-
-  <h2 id="transfers"><span class="legal-num">11</span>International transfers</h2>
-  <p>Because some of our service providers operate globally, your information may be processed or stored in countries other than the Philippines. Where this happens, we take steps to ensure your information continues to be protected consistent with the Data Privacy Act, including through the contractual and security commitments of our providers.</p>
-
-  <h2 id="rights"><span class="legal-num">12</span>Your privacy rights</h2>
-  <p>Subject to applicable law, and in particular the Data Privacy Act, you have the right to:</p>
-  <ul>
-    <li>Be <strong>informed</strong> about how your personal data is processed;</li>
-    <li><strong>Access</strong> the personal data we hold about you;</li>
-    <li>Request <strong>correction</strong> of inaccurate or outdated data;</li>
-    <li>Object to processing, or request <strong>erasure or blocking</strong> where permitted;</li>
-    <li><strong>Data portability</strong> &mdash; to obtain a copy of certain data in a usable format;</li>
-    <li>Withdraw consent where processing is based on consent; and</li>
-    <li>Lodge a complaint with the <strong>National Privacy Commission</strong> (<a href="https://www.privacy.gov.ph">privacy.gov.ph</a>).</li>
-  </ul>
-  <p>To exercise any of these rights, contact us using the details in <a href="#contact">Section 15</a>. We may need to verify your identity before acting on a request. If your request relates to booking data held by a business you booked with, please see <a href="#guests">Section 5</a>.</p>
-
-  <h2 id="children"><span class="legal-num">13</span>Children</h2>
-  <p>The Service is intended for businesses and adults. It is not directed at children, and we do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us so we can remove it.</p>
-
-  <h2 id="changes"><span class="legal-num">14</span>Changes to this policy</h2>
-  <p>We may update this Privacy Policy from time to time. When we do, we will revise the &ldquo;Last updated&rdquo; date above, and, for material changes, provide a more prominent notice. Your continued use of the Service after an update means you accept the revised policy.</p>
-
-  <h2 id="contact"><span class="legal-num">15</span>How to contact us</h2>
-  <p>For privacy questions, requests, or concerns, contact:</p>
-  <ul>
-    <li><strong>Pace Lodgix</strong> &mdash; operated by Charlene Pace, sole proprietor</li>
-    <li>Data Protection Officer: <strong>Charlene Pace</strong>, Owner</li>
-    <li>Email: <a href="mailto:privacy@pacelodgix.com">privacy@pacelodgix.com</a></li>
-    <li>Address: Sta. Rosa City, Laguna, Philippines</li>
-  </ul>
-
-  <a class="legal-back" href="index.html">&larr; Back to home</a>
-
+<div class="legal-end"><a href="terms.html">Terms of Service</a><a href="index.html">Back to home</a></div>
 </article>
 </main>
 
-<!-- .footer--minimal replaces three inline style declarations that used to
-     live on the div below, see the modifier in styles.css. -->
-<footer class="footer footer--minimal">
-  <div class="footer-bottom">
-    <p>© 2026 Pace Lodgix. All Rights Reserved.</p>
-    <nav>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-brand">
+      <div class="row"><img class="mark" src="assets/logo-mark.png" alt="" width="37" height="32"><img class="word" src="assets/wordmark-white.png" alt="Pace Lodgix" width="87" height="17"></div>
+      <p class="tagline">Refined Stays. Premium Management.</p>
+    </div>
+    <div class="ftr-cols">
+      <div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#showcase">Product</a></li><li><a href="index.html#automation">Automation</a></li><li><a href="index.html#pricing">Pricing</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#cta">Book a demo</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="https://app.pacelodgix.com/">Sign in</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a></li></ul></div>
+    </div>
+    <div class="ftr-base"><span>&copy; 2026 Pace Lodgix. All Rights Reserved.</span><span class="ftr-legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></span></div>
   </div>
 </footer>
 
-<a class="chat-fab" href="https://m.me/pacedigitalworks" target="_blank" rel="noopener"
-   aria-label="Chat with us on Messenger">
-  <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false">
-    <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88c.17-.07.36-.09.53-.04 1.03.28 2.12.44 3.24.44 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm-6.01 12.54 2.94-4.66c.47-.74 1.47-.93 2.18-.4l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.18.69.63l-2.94 4.66c-.47.74-1.47.93-2.18.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63Z"/>
-  </svg>
-  <span class="chat-fab-label">Chat with us</span>
-</a>
-
-<script src="nav.js"></script>
+<a class="chatfab" href="https://m.me/pacedigitalworks" target="_blank" rel="noopener">Chat with us</a>
+<script src="legal.js"></script>
 <script src="lenis.min.js"></script>
 <script src="smooth-scroll.js"></script>
 </body>

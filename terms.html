@@ -5,275 +5,244 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Service | Pace Lodgix</title>
   <meta name="description" content="The terms that govern your use of Pace Lodgix, the vacation rental property management system. Accounts, subscriptions, acceptable use, data, and liability.">
-  <!-- No .html. The Worker's asset handler 307-redirects /terms.html to /terms,
-       so the extensionless URL is the only one that answers 200 and therefore
-       the only one that can be canonical. Pointing this at /terms.html made the
-       canonical a redirect, Google then files the page under "Page with
-       redirect" instead of indexing it. Keep this in step with sitemap.xml,
-       which lists the same extensionless URLs. -->
+  <!-- No .html: the site redirects /terms.html to /terms, and only the address
+       that answers directly can be canonical. Keep in step with sitemap.xml. -->
   <link rel="canonical" href="https://pacelodgix.com/terms">
+  <meta name="theme-color" content="#FDFAF0">
   <meta name="robots" content="index, follow">
-
-  <!-- Favicon is the --primary silhouette, not the white render: browser tabs
-       are light in both themes and the white mark vanished against them.
-       apple-touch-icon is the reverse (white on --primary-dark) and is flat
-       opaque on purpose, iOS discards alpha and would matte it onto black. -->
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
   <link rel="icon" href="assets/logo-256.png" sizes="256x256">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <!-- Type: Fraunces for display, Inter for everything else.
-       The APP uses Manrope for headings; the marketing site deliberately does
-       not. Fraunces is a variable serif with an optical-size axis (opsz 9-144):
-       set large, it takes on high contrast and flared, editorial detail that
-       reads genuinely premium; set small it would still hold, but it stays
-       display-only on purpose, anything under ~1.4rem is Inter. `opsz` is
-       driven automatically by font-optical-sizing (see styles.css), so a
-       3.7rem H1 and a 1.15rem H3 each get the right cut with no manual
-       switching.
-
-       SELF-HOSTED. The two preconnects and the fonts.googleapis.com
-       stylesheet that used to sit here are gone, see the type block at the
-       top of styles.css for why. Nothing on this page now touches a third
-       party before it paints.
-
-       These three preloads are the fonts that paint above the fold: the
-       headline's roman and italic cuts, and Inter for everything else. They
-       are declared here rather than left to styles.css because a browser only
-       discovers an @font-face src AFTER it has downloaded and parsed the
-       stylesheet, which is exactly the delay that makes text flash unstyled.
-       `crossorigin` is required on font preloads even for same-origin files,
-       fonts are always fetched in CORS mode, and without it the browser
-       fetches the file a second time.
-       Only preload what is genuinely above the fold. This page preloads two
-       rather than three: the legal pages set no display italic, so pulling
-       the italic cut here would be ~80KB fetched and never drawn. -->
-  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-
-  <!-- Restores a previous dismissal of the beta bar before first paint, see
-       the matching note in index.html. -->
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="legal.css">
   <script>try{if(localStorage.getItem('pl-beta-dismissed')==='1')document.documentElement.classList.add('beta-off');}catch(e){}</script>
 </head>
 <body>
-
-<a class="skip-link" href="#top">Skip to content</a>
-
-<div class="beta-bar" id="betaBar" role="region" aria-label="Product status">
-  <span class="beta-chip">Beta</span>
-  <p class="beta-text">
-    <span class="beta-full">Pace Lodgix is live and in active beta. Early users get direct support from the founder.</span>
-    <span class="beta-short">Live in beta. Founder support included.</span>
-  </p>
-  <a class="beta-cta" href="index.html#cta">Talk to us <span aria-hidden="true">&rarr;</span></a>
-  <button class="beta-close" id="betaClose" type="button" aria-label="Dismiss beta notice">&times;</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-calendar-event" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" /> <path d="M16 3l0 4" /> <path d="M8 3l0 4" /> <path d="M4 11l16 0" /> <path d="M8 15h2v2h-2l0 -2" /></symbol><symbol id="i-file-invoice" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 7l1 0" /> <path d="M9 13l6 0" /> <path d="M13 17l2 0" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /> <path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /> <path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /> <path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /></symbol><symbol id="i-mail-fast" viewBox="0 0 24 24"><path d="M3 7h3" /> <path d="M3 11h2" /> <path d="M9.02 8.801l-.6 6a2 2 0 0 0 1.99 2.199h7.98a2 2 0 0 0 1.99 -1.801l.6 -6a2 2 0 0 0 -1.99 -2.199h-7.98a2 2 0 0 0 -1.99 1.801" /> <path d="M9.8 7.5l2.982 3.28a3 3 0 0 0 4.238 .202l3.28 -2.982" /></symbol><symbol id="i-users-group" viewBox="0 0 24 24"><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" /> <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M17 10h2a2 2 0 0 1 2 2v1" /> <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M3 13v-1a2 2 0 0 1 2 -2h2" /></symbol></svg>
+<div class="beta" id="beta">
+  <div class="wrap">
+    <span class="tag">Early access</span>
+    <span class="long">Early plans carry founding operator pricing, and support comes straight from the founder.</span>
+    <span class="short">You get founder support.</span>
+    <a href="index.html#cta">Talk to us &rarr;</a>
+    <button type="button" aria-label="Close" onclick="document.documentElement.classList.add('beta-off');try{localStorage.setItem('pl-beta-dismissed','1')}catch(e){}">&times;</button>
+  </div>
 </div>
 
-<header class="nav nav-solid">
-  <!-- This bar is .nav-solid, cream for the whole page, never transparent,
-       so it takes only the --primary artwork. No white copy, no swap pair:
-       the cross-fade on index.html exists for a bar that changes state, and
-       this one cannot. -->
-  <a class="nav-brand" href="index.html" aria-label="Pace Lodgix, home">
-    <img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="34" decoding="async">
-    <img class="brand-word" src="assets/wordmark-forest.png" alt="" width="102" height="20" decoding="async">
-  </a>
-  <nav class="nav-links">
-    <a href="index.html#features">Features</a>
-    <a href="index.html#pricing">Pricing</a>
-    <a href="index.html#faq">FAQ</a>
-  </nav>
-  <!-- Sign in was present on index.html's nav and missing here, so the bar
-       lost an item between pages. Same bar, same items, same order. -->
-  <a class="nav-signin" href="https://app.pacelodgix.com/">Sign in</a>
-  <a class="btn btn-accent nav-cta" href="index.html#cta">Schedule a Demo</a>
-
-  <!-- Mobile menu, same control, same behaviour and the same three
-       destinations this bar carries on desktop. See the longer note on
-       index.html; the panel is inert until nav.js opens it. -->
-  <button class="nav-toggle" id="navToggle" type="button"
-          aria-label="Menu" aria-expanded="false" aria-controls="navPanel">
-    <span class="nav-burger" aria-hidden="true"></span>
-  </button>
-
-  <div class="nav-panel" id="navPanel" inert>
-    <nav class="nav-panel-links" aria-label="Sections">
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Pace Lodgix home">
+      <img class="mark" src="assets/logo-mark.png" alt="" width="40" height="34">
+      <img class="word" src="assets/wordmark-forest.png" alt="Pace Lodgix" width="92" height="18">
+    </a>
+    <nav class="nav" aria-label="Main">
       <a href="index.html#features">Features</a>
+      <a href="index.html#showcase">Product</a>
+      <a href="index.html#automation">Automation</a>
       <a href="index.html#pricing">Pricing</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
-    <a class="nav-panel-signin" href="https://app.pacelodgix.com/">Sign in</a>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost login" href="https://app.pacelodgix.com/">Sign in</a>
+      <a class="btn btn-primary" href="https://app.pacelodgix.com/">Start free trial</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <a href="index.html#features"><span class="bi"><svg aria-hidden="true"><use href="#i-calendar-event"/></svg></span>Features</a>
+      <a href="index.html#showcase"><span class="bi"><svg aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span>Product</a>
+      <a href="index.html#automation"><span class="bi"><svg aria-hidden="true"><use href="#i-mail-fast"/></svg></span>Automation</a>
+      <a href="index.html#pricing"><span class="bi"><svg aria-hidden="true"><use href="#i-file-invoice"/></svg></span>Pricing</a>
+      <a href="index.html#faq"><span class="bi"><svg aria-hidden="true"><use href="#i-users-group"/></svg></span>FAQ</a>
+      <a class="btn btn-ghost" href="https://app.pacelodgix.com/">Sign in</a>
+    </div>
   </div>
 </header>
 
-<main id="top" tabindex="-1">
+<main id="top">
 <article class="legal">
+<header class="legal-head">
+  <p class="eyebrow">Legal</p>
+  <h1>Terms of Service</h1>
+  <p class="legal-meta"><span><b>Effective date:</b> 10 August 2026</span><span><b>Last updated:</b> 30 December 2026</span></p>
+</header>
 
-  <header class="legal-head">
-    <p class="eyebrow">Legal</p>
-    <h1>Terms of Service</h1>
-    <p class="legal-meta"><strong>Effective date:</strong> 10 August 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> 10 August 2026</p>
-  </header>
+<p>These Terms of Service (&ldquo;Terms&rdquo;) are a legal agreement between you and <strong>Pace Lodgix</strong> (&ldquo;Pace Lodgix,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;), operated by <strong>Charlene Pace</strong>, a sole proprietor based in Sta. Rosa City, Laguna, Philippines. They govern your access to and use of the Pace Lodgix property and booking management platform, our website at <a href="https://pacelodgix.com">pacelodgix.com</a>, and related services (together, the &ldquo;Service&rdquo;).</p>
+<p>By creating an account, or by accessing or using the Service, you agree to be bound by these Terms and by our <a href="privacy.html">Privacy Policy</a>. <strong>If you do not agree, do not use the Service.</strong></p>
+<nav class="legal-toc" aria-label="Table of contents">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="#eligibility">Eligibility &amp; accounts</a></li>
+    <li><a href="#service">The Service</a></li>
+    <li><a href="#plans">Plans, fees &amp; trials</a></li>
+    <li><a href="#guestpayments">Bookings &amp; guest payments</a></li>
+    <li><a href="#acceptable">Acceptable use</a></li>
+    <li><a href="#yourdata">Your data &amp; content</a></li>
+    <li><a href="#guestdata">Guest data responsibilities</a></li>
+    <li><a href="#thirdparty">Calendar sync &amp; third-party services</a></li>
+    <li><a href="#availability">Availability &amp; support</a></li>
+    <li><a href="#ip">Intellectual property</a></li>
+    <li><a href="#warranty">Disclaimer of warranties</a></li>
+    <li><a href="#liability">Limitation of liability</a></li>
+    <li><a href="#indemnity">Indemnification</a></li>
+    <li><a href="#termination">Term &amp; termination</a></li>
+    <li><a href="#changes">Changes to the Service &amp; Terms</a></li>
+    <li><a href="#law">Governing law &amp; disputes</a></li>
+    <li><a href="#misc">General</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</nav>
 
-  <p>These Terms of Service (&ldquo;Terms&rdquo;) are a legal agreement between you and <strong>Pace Lodgix</strong> (&ldquo;Pace Lodgix,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;), operated by <strong>Charlene Pace</strong>, a sole proprietor based in Sta. Rosa City, Laguna, Philippines. They govern your access to and use of the Pace Lodgix property and booking management platform, our website at <a href="https://pacelodgix.com">pacelodgix.com</a>, and related services (together, the &ldquo;Service&rdquo;).</p>
+<h2 id="eligibility"><span class="num">1</span>Eligibility &amp; accounts</h2>
+<ul>
+  <li>You must be at least 18 years old and able to form a binding contract to use the Service.</li>
+  <li>You may sign in with an email address and password, or with a Google account. You are responsible for the accuracy of the information you provide and for keeping your sign-in details secure.</li>
+  <li>You are responsible for all activity under your account, including that of team members you invite. Notify us promptly of any unauthorised use.</li>
+  <li><strong>Team roles.</strong> The owner has full access and is the only person who can invite or remove members. Managers can use everything except team management. Staff can access cleaning jobs only. The owner is responsible for giving each person the right role.</li>
+</ul>
 
-  <p>By creating an account, or by accessing or using the Service, you agree to be bound by these Terms and by our <a href="privacy.html">Privacy Policy</a>. <strong>If you do not agree, do not use the Service.</strong></p>
+<h2 id="service"><span class="num">2</span>The Service</h2>
+<p>Pace Lodgix is an online platform that helps short-term rental and property operators manage properties, reservations, rates and discounts, payment records, invoices, calendars, housekeeping, supplies, financial records, and guest communications. It also includes a direct booking page and website for your business, calendar (iCal) synchronisation, automatic guest emails, reports, and team access.</p>
+<p>The Service is in active beta. We may add, change, or remove features over time. Features described as in development, or provided on a beta basis, are offered as-is and may change or be withdrawn.</p>
 
-  <nav class="legal-toc" aria-label="Table of contents">
-    <h2>On this page</h2>
-    <ol>
-      <li><a href="#eligibility">Eligibility &amp; accounts</a></li>
-      <li><a href="#service">The Service</a></li>
-      <li><a href="#plans">Plans, fees &amp; trials</a></li>
-      <li><a href="#acceptable">Acceptable use</a></li>
-      <li><a href="#yourdata">Your data &amp; content</a></li>
-      <li><a href="#guestdata">Guest data responsibilities</a></li>
-      <li><a href="#thirdparty">Third-party services</a></li>
-      <li><a href="#availability">Availability &amp; support</a></li>
-      <li><a href="#ip">Intellectual property</a></li>
-      <li><a href="#warranty">Disclaimer of warranties</a></li>
-      <li><a href="#liability">Limitation of liability</a></li>
-      <li><a href="#indemnity">Indemnification</a></li>
-      <li><a href="#termination">Term &amp; termination</a></li>
-      <li><a href="#changes">Changes to the Service &amp; Terms</a></li>
-      <li><a href="#law">Governing law &amp; disputes</a></li>
-      <li><a href="#misc">General</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ol>
-  </nav>
+<h2 id="plans"><span class="num">3</span>Plans, fees &amp; trials</h2>
+<ul>
+  <li><strong>Free trial.</strong> New accounts receive a <strong>30-day free trial</strong> from the date of sign-up. No card is required. The trial does <strong>not</strong> convert to a paid plan by itself, and nothing is charged when it ends. To continue using the Service after the trial, choose a plan. If you do not, we may limit or pause your access after notifying you.</li>
+  <li><strong>Plans.</strong> Plans are based on the number of properties and team members in your account, as shown on our <a href="index.html#pricing">Pricing</a> page. If your account grows beyond your plan, we may ask you to move to the plan that fits. Enterprise pricing is agreed with you in writing.</li>
+  <li><strong>Fees.</strong> Prices are stated in <strong>Philippine pesos (PHP, &#8369;)</strong> and are exclusive of taxes unless stated otherwise.</li>
+  <li><strong>Yearly billing.</strong> A yearly plan is a <strong>single payment covering twelve (12) months</strong>. It does not renew automatically. We will contact you before the period ends, and you decide whether to pay for another year.</li>
+  <li><strong>Monthly billing.</strong> Monthly plans are arranged directly with us and are paid in advance for each month.</li>
+  <li><strong>Payment.</strong> Payments are made on our payment provider's secure checkout page, using the methods shown there. We do not store your card details and do not charge you automatically.</li>
+  <li><strong>Email Campaigns add-on.</strong> Sending email campaigns is an optional paid add-on, at the price shown on our Pricing page. It covers up to 500 campaign emails a month and up to 40 a day for each business. Booking emails to your guests, such as confirmations, invoices, and check-in details, are included in every plan and do not count towards this limit.</li>
+  <li><strong>Changes to pricing.</strong> We may change fees on reasonable prior notice. A change applies from your next payment, never to a period you have already paid for.</li>
+  <li><strong>Refunds.</strong> You may request a full refund of your <strong>first</strong> payment within <strong>fourteen (14) days</strong> of that payment by emailing <a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a>. Later payments are non-refundable, except where a refund is required by law. Your paid access ends once a refund is issued.</li>
+  <li><strong>Non-payment.</strong> We may suspend or downgrade an account with overdue fees.</li>
+</ul>
 
-  <h2 id="eligibility"><span class="legal-num">1</span>Eligibility &amp; accounts</h2>
-  <ul>
-    <li>You must be at least 18 years old and able to form a binding contract to use the Service.</li>
-    <li>You are responsible for the accuracy of the information you provide and for keeping your account credentials secure.</li>
-    <li>You are responsible for all activity that occurs under your account, including that of team members you invite. Notify us promptly of any unauthorised use.</li>
-    <li>Account owners are responsible for managing their team's roles and access within the Service.</li>
-  </ul>
+<h2 id="guestpayments"><span class="num">4</span>Bookings &amp; guest payments</h2>
+<ul>
+  <li><strong>Your agreement with your guest.</strong> Every booking is a contract between you and your guest. Pace Lodgix provides the software only. We are not a party to the booking, a travel agency, or an agent of either side.</li>
+  <li><strong>Payments go directly to you.</strong> Guests pay you through the payment methods you set up, such as GCash, bank transfer, or cash. Pace Lodgix does not receive, hold, or transfer guest payments, and charges no commission on direct bookings.</li>
+  <li><strong>Proof of payment.</strong> A payment reported or a receipt uploaded by a guest is a claim, not a confirmation. Check that the money has reached your account before you confirm it.</li>
+  <li><strong>Your policies.</strong> You set your own rates, deposits, house rules, cancellation terms, and refunds, and you are responsible for honouring them. The Service calculates amounts from the settings you enter.</li>
+  <li><strong>Taxes and permits.</strong> You are responsible for the registrations, permits, and taxes that apply to your business. Invoices created in the Service are billing records for your guests. They do not replace any invoice or receipt you are required to issue under Bureau of Internal Revenue rules.</li>
+</ul>
 
-  <h2 id="service"><span class="legal-num">2</span>The Service</h2>
-  <p>Pace Lodgix is a multi-tenant software-as-a-service platform that helps short-term rental and property operators manage properties, reservations, pricing, payments, invoicing, calendars, financial records, and related communications. Features may include public guest booking pages, two-way calendar (iCal) synchronisation, automated emails, invoicing, reporting, and team access.</p>
-  <p>We may add, change, or remove features over time. Some features may be described as &ldquo;coming soon&rdquo; or provided on a beta basis; these are offered as-is and may change or be withdrawn.</p>
+<h2 id="acceptable"><span class="num">5</span>Acceptable use</h2>
+<p>You agree not to, and not to permit anyone to:</p>
+<ul>
+  <li>Use the Service for any unlawful, fraudulent, or deceptive purpose, including listing a property you have no right to offer;</li>
+  <li>Upload or process data you do not have the right to use, or that infringes the rights of others;</li>
+  <li>Send unlawful, unsolicited, or abusive communications through the Service;</li>
+  <li>Attempt to gain unauthorised access to the Service, other accounts, or the underlying systems, or bypass the separation between businesses or any other security control;</li>
+  <li>Interfere with or disrupt the integrity or performance of the Service, including through automated scraping, excessive load, or denial-of-service activity;</li>
+  <li>Reverse engineer, decompile, or attempt to derive source code, except to the extent permitted by law; or</li>
+  <li>Resell, sublicense, or provide the Service to third parties except as expressly permitted.</li>
+</ul>
+<p><strong>Marketing emails.</strong> Send campaigns only to people who agreed to receive offers from you. Every campaign carries an unsubscribe link, and you must not contact anyone who has unsubscribed unless they ask you to. We may limit or suspend sending to protect email delivery for all customers.</p>
+<p>We may investigate and take appropriate action, including suspending or terminating accounts, for violations of this section.</p>
 
-  <h2 id="plans"><span class="legal-num">3</span>Plans, fees &amp; trials</h2>
-  <ul>
-    <li><strong>Fees.</strong> Access to paid plans requires payment of the applicable subscription fees described at the time of purchase. Prices are stated in <strong>Philippine pesos (PHP, &#8369;)</strong> and are exclusive of taxes unless stated otherwise.</li>
-    <li><strong>Billing.</strong> Subscriptions are billed in advance on a <strong>monthly or yearly cycle</strong>, whichever you choose, and renew automatically for successive periods unless cancelled before the renewal date. Yearly plans are charged once for twelve (12) months. The payment methods we accept are shown at the time of purchase.</li>
-    <li><strong>Trials.</strong> Free trials, where offered, convert to a paid plan at the end of the trial period unless you cancel beforehand.</li>
-    <li><strong>Changes to pricing.</strong> We may change fees on reasonable prior notice; changes take effect on your next renewal.</li>
-    <li><strong>Refunds.</strong> If you are not satisfied, you may request a full refund of your <strong>first</strong> payment within <strong>fourteen (14) days</strong> of that payment by emailing <a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a>. Renewal payments and later billing periods are non-refundable, except where a refund is required by law. Your access ends once a refund is issued.</li>
-    <li><strong>Non-payment.</strong> We may suspend or downgrade an account with overdue fees.</li>
-  </ul>
+<h2 id="yourdata"><span class="num">6</span>Your data &amp; content</h2>
+<ul>
+  <li><strong>Ownership.</strong> As between you and us, you retain all rights to the data and content you and your team enter into the Service (&ldquo;Your Data&rdquo;). We do not claim ownership of it.</li>
+  <li><strong>Licence to operate.</strong> You grant us a limited licence to host, process, transmit, and display Your Data solely to provide and support the Service, and as described in our <a href="privacy.html">Privacy Policy</a>.</li>
+  <li><strong>What you publish.</strong> Property details, photos, rates, and contact information on your booking page and website are visible to the public. You are responsible for their accuracy and for having the right to use them.</li>
+  <li><strong>Export.</strong> While your account is active, you can export bookings, customers, and activity records to CSV, and your ledger to Excel.</li>
+  <li><strong>Backups.</strong> We take reasonable steps to protect Your Data, but you are responsible for keeping your own copies of records important to your business.</li>
+</ul>
 
-  <h2 id="acceptable"><span class="legal-num">4</span>Acceptable use</h2>
-  <p>You agree not to, and not to permit anyone to:</p>
-  <ul>
-    <li>Use the Service for any unlawful, fraudulent, or deceptive purpose;</li>
-    <li>Upload or process data you do not have the right to use, or that infringes the rights of others;</li>
-    <li>Send unlawful, unsolicited, or abusive communications through the Service;</li>
-    <li>Attempt to gain unauthorised access to the Service, other accounts, or the underlying systems, or bypass tenant isolation or security controls;</li>
-    <li>Interfere with or disrupt the integrity or performance of the Service, including via automated scraping, load, or denial-of-service activity;</li>
-    <li>Reverse engineer, decompile, or attempt to derive source code, except to the extent permitted by law; or</li>
-    <li>Resell, sublicense, or provide the Service to third parties except as expressly permitted.</li>
-  </ul>
-  <p>We may investigate and take appropriate action, including suspending or terminating accounts, for violations of this section.</p>
+<h2 id="guestdata"><span class="num">7</span>Guest data responsibilities</h2>
+<p>When you use Pace Lodgix to collect and manage information about your guests, <strong>you are the data controller</strong> for that information, and Pace Lodgix acts as your data processor. You are responsible for:</p>
+<ul>
+  <li>Having a lawful basis to collect and process your guests' personal information;</li>
+  <li>Providing your guests with appropriate privacy notices and handling their requests; and</li>
+  <li>Complying with the Data Privacy Act of 2012 and other laws that apply to your business.</li>
+</ul>
+<p>We will process guest data only to provide the Service to you and in accordance with our <a href="privacy.html">Privacy Policy</a>.</p>
 
-  <h2 id="yourdata"><span class="legal-num">5</span>Your data &amp; content</h2>
-  <ul>
-    <li><strong>Ownership.</strong> As between you and us, you retain all rights to the data and content you and your team enter into the Service (&ldquo;Your Data&rdquo;). We do not claim ownership of it.</li>
-    <li><strong>Licence to operate.</strong> You grant us a limited licence to host, process, transmit, and display Your Data solely to provide and support the Service, and as described in our <a href="privacy.html">Privacy Policy</a>.</li>
-    <li><strong>Export.</strong> While your account is active, you can export financial and booking records (e.g. to CSV/Excel) from within the Service.</li>
-    <li><strong>Backups.</strong> We take reasonable steps to protect Your Data, but you are responsible for keeping your own copies of records important to your business.</li>
-  </ul>
+<h2 id="thirdparty"><span class="num">8</span>Calendar sync &amp; third-party services</h2>
+<ul>
+  <li><strong>Calendar sync.</strong> The Service connects to Airbnb, Booking.com, Agoda, and other platforms through calendar (iCal) links. These links carry dates and availability. They do not carry payout amounts or full guest details, which you enter yourself.</li>
+  <li><strong>Timing.</strong> Sync runs on a schedule you choose, from every hour to every 24 hours, and each platform reads your calendar on its own schedule. A date can therefore be booked in two places before the calendars update.</li>
+  <li><strong>Double bookings.</strong> The Service checks for and flags overlapping dates, but we cannot guarantee that a double booking will never happen. You are responsible for reviewing alerts and resolving any clash with your guests and the platform.</li>
+  <li><strong>Other providers.</strong> Your use of third-party platforms is governed by their own terms. We are not responsible for their services, or for the accuracy, availability, or timeliness of data received from or sent to them.</li>
+</ul>
 
-  <h2 id="guestdata"><span class="legal-num">6</span>Guest data responsibilities</h2>
-  <p>When you use Pace Lodgix to collect and manage information about your guests, <strong>you are the data controller</strong> for that information, and Pace Lodgix acts as your data processor. You are responsible for:</p>
-  <ul>
-    <li>Having a lawful basis to collect and process your guests' personal information;</li>
-    <li>Providing your guests with appropriate privacy notices and handling their requests; and</li>
-    <li>Complying with the Data Privacy Act of 2012 and other laws that apply to your business.</li>
-  </ul>
-  <p>We will process guest data only to provide the Service to you and in accordance with our <a href="privacy.html">Privacy Policy</a>.</p>
+<h2 id="availability"><span class="num">9</span>Availability &amp; support</h2>
+<p>We aim to keep the Service available and reliable, but we do not guarantee uninterrupted or error-free operation. The Service may be unavailable during maintenance, updates, or events beyond our reasonable control.</p>
+<p>Support is available through <strong>Help &amp; Support</strong> inside the Service and by email at <a href="mailto:support@pacelodgix.com">support@pacelodgix.com</a>, on business days (Monday to Friday, Philippine Standard Time, excluding Philippine public holidays). We aim to reply within one (1) business day, but we do not guarantee a fixed response time.</p>
 
-  <h2 id="thirdparty"><span class="legal-num">7</span>Third-party services</h2>
-  <p>The Service can connect to third-party platforms such as Airbnb, Booking.com, and other calendar or email providers. Your use of those platforms is governed by their own terms and policies. We are not responsible for third-party services, and we do not guarantee the accuracy, availability, or timeliness of data imported from or exported to them (for example, calendar feeds that platforms prune or delay).</p>
+<h2 id="ip"><span class="num">10</span>Intellectual property</h2>
+<p>The Service, including its software, design, text, graphics, logos, and the &ldquo;Pace Lodgix&rdquo; name and branding, is owned by us or our licensors and is protected by intellectual property laws. Except for the limited right to use the Service under these Terms, no rights are granted to you. You may not use our name, logo, or branding without our prior written permission.</p>
 
-  <h2 id="availability"><span class="legal-num">8</span>Availability &amp; support</h2>
-  <p>We aim to keep the Service available and reliable, but we do not guarantee uninterrupted or error-free operation. The Service may be unavailable during maintenance, updates, or events beyond our reasonable control. Support is provided by email at <a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a> and through the Support page inside the Service, on business days (Monday to Friday, Philippine Standard Time, excluding Philippine public holidays). We aim to reply within one (1) business day, but we do not guarantee a fixed response time.</p>
+<h2 id="warranty"><span class="num">11</span>Disclaimer of warranties</h2>
+<p>To the maximum extent permitted by law, the Service is provided <strong>&ldquo;as is&rdquo; and &ldquo;as available,&rdquo;</strong> without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement. We do not warrant that the Service will meet your requirements, be uninterrupted, secure, or error-free, or that calculations, availability, or synchronised data will be free from error. You remain responsible for verifying pricing, availability, invoices, and financial figures before relying on them.</p>
 
-  <h2 id="ip"><span class="legal-num">9</span>Intellectual property</h2>
-  <p>The Service, including its software, design, text, graphics, logos, and the &ldquo;Pace Lodgix&rdquo; name and branding, is owned by us or our licensors and is protected by intellectual property laws. Except for the limited right to use the Service under these Terms, no rights are granted to you. You may not use our name, logo, or branding without our prior written permission.</p>
+<h2 id="liability"><span class="num">12</span>Limitation of liability</h2>
+<p>To the maximum extent permitted by law:</p>
+<ul>
+  <li>Pace Lodgix and its owners, employees, and suppliers will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, revenue, data, goodwill, or bookings, arising out of or relating to your use of (or inability to use) the Service.</li>
+  <li>Our total aggregate liability for any claim relating to the Service will not exceed the greater of <strong>the total subscription fees you paid to us in the three (3) months before the event giving rise to the claim</strong> or the amount required by applicable law.</li>
+</ul>
+<p>Some jurisdictions do not allow certain limitations, so some of the above may not apply to you.</p>
 
-  <h2 id="warranty"><span class="legal-num">10</span>Disclaimer of warranties</h2>
-  <p>To the maximum extent permitted by law, the Service is provided <strong>&ldquo;as is&rdquo; and &ldquo;as available,&rdquo;</strong> without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement. We do not warrant that the Service will meet your requirements, be uninterrupted, secure, or error-free, or that calculations, availability, or synchronised data will be free from error. You remain responsible for verifying pricing, availability, invoices, and financial figures before relying on them.</p>
+<h2 id="indemnity"><span class="num">13</span>Indemnification</h2>
+<p>You agree to indemnify and hold harmless Pace Lodgix and its owners and staff from any claims, damages, liabilities, and expenses (including reasonable legal fees) arising out of Your Data, your use of the Service, your violation of these Terms, or your violation of any law or the rights of a third party (including your guests).</p>
 
-  <h2 id="liability"><span class="legal-num">11</span>Limitation of liability</h2>
-  <p>To the maximum extent permitted by law:</p>
-  <ul>
-    <li>Pace Lodgix and its owners, employees, and suppliers will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, revenue, data, goodwill, or bookings, arising out of or relating to your use of (or inability to use) the Service.</li>
-    <li>Our total aggregate liability for any claim relating to the Service will not exceed the greater of <strong>the total subscription fees you paid to us in the three (3) months before the event giving rise to the claim</strong> or the amount required by applicable law.</li>
-  </ul>
-  <p>Some jurisdictions do not allow certain limitations, so some of the above may not apply to you.</p>
+<h2 id="termination"><span class="num">14</span>Term &amp; termination</h2>
+<ul>
+  <li><strong>By you.</strong> You may stop using the Service at any time. To close your account and request deletion of your data, email <a href="mailto:support@pacelodgix.com">support@pacelodgix.com</a> from the owner's email address.</li>
+  <li><strong>By us.</strong> We may suspend or terminate your access if you breach these Terms, fail to pay fees, or if we are required to do so by law, or to protect the Service or other users.</li>
+  <li><strong>Effect.</strong> On termination, your right to use the Service ends. We may delete Your Data after a reasonable period, subject to legal retention requirements. Please export anything you need beforehand.</li>
+  <li>Sections that by their nature should survive termination (including intellectual property, disclaimers, limitation of liability, indemnification, and governing law) will survive.</li>
+</ul>
 
-  <h2 id="indemnity"><span class="legal-num">12</span>Indemnification</h2>
-  <p>You agree to indemnify and hold harmless Pace Lodgix and its owners and staff from any claims, damages, liabilities, and expenses (including reasonable legal fees) arising out of your Data, your use of the Service, your violation of these Terms, or your violation of any law or the rights of a third party (including your guests).</p>
+<h2 id="changes"><span class="num">15</span>Changes to the Service &amp; Terms</h2>
+<p>We may modify the Service and these Terms from time to time. When we make material changes to these Terms, we will update the &ldquo;Last updated&rdquo; date and, where appropriate, provide additional notice by email or within the Service. Your continued use of the Service after changes take effect constitutes acceptance of the revised Terms.</p>
 
-  <h2 id="termination"><span class="legal-num">13</span>Term &amp; termination</h2>
-  <ul>
-    <li><strong>By you.</strong> You may stop using the Service and close your account at any time.</li>
-    <li><strong>By us.</strong> We may suspend or terminate your access if you breach these Terms, fail to pay fees, or if we are required to do so by law, or to protect the Service or other users.</li>
-    <li><strong>Effect.</strong> On termination, your right to use the Service ends. We may delete Your Data after a reasonable period, subject to legal retention requirements; please export anything you need beforehand.</li>
-    <li>Sections that by their nature should survive termination (including intellectual property, disclaimers, limitation of liability, indemnification, and governing law) will survive.</li>
-  </ul>
+<h2 id="law"><span class="num">16</span>Governing law &amp; disputes</h2>
+<p>These Terms are governed by the laws of the <strong>Republic of the Philippines</strong>, without regard to its conflict-of-laws rules. You agree that the courts located in <strong>Sta. Rosa City, Laguna</strong>, Philippines, will have exclusive jurisdiction over any dispute arising out of or relating to these Terms or the Service, subject to any right to pursue remedies before the National Privacy Commission or other competent authority where applicable.</p>
 
-  <h2 id="changes"><span class="legal-num">14</span>Changes to the Service &amp; Terms</h2>
-  <p>We may modify the Service and these Terms from time to time. When we make material changes to these Terms, we will update the &ldquo;Last updated&rdquo; date and, where appropriate, provide additional notice. Your continued use of the Service after changes take effect constitutes acceptance of the revised Terms.</p>
+<h2 id="misc"><span class="num">17</span>General</h2>
+<ul>
+  <li><strong>Entire agreement.</strong> These Terms and the <a href="privacy.html">Privacy Policy</a>, together with any written Enterprise agreement, are the entire agreement between you and us regarding the Service.</li>
+  <li><strong>Severability.</strong> If any provision is found unenforceable, the remaining provisions stay in effect.</li>
+  <li><strong>No waiver.</strong> Our failure to enforce a provision is not a waiver of it.</li>
+  <li><strong>Assignment.</strong> You may not assign these Terms without our consent. We may assign them in connection with a merger, acquisition, or sale of assets.</li>
+  <li><strong>Notices.</strong> We may provide notices to you by email or within the Service.</li>
+</ul>
 
-  <h2 id="law"><span class="legal-num">15</span>Governing law &amp; disputes</h2>
-  <p>These Terms are governed by the laws of the <strong>Republic of the Philippines</strong>, without regard to its conflict-of-laws rules. You agree that the courts located in <strong>Sta. Rosa City, Laguna</strong>, Philippines, will have exclusive jurisdiction over any dispute arising out of or relating to these Terms or the Service, subject to any right to pursue remedies before the National Privacy Commission or other competent authority where applicable.</p>
+<h2 id="contact"><span class="num">18</span>Contact</h2>
+<p>Questions about these Terms? Contact us:</p>
+<ul>
+  <li><strong>Pace Lodgix</strong>, operated by Charlene Pace, sole proprietor</li>
+  <li>Email: <a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a></li>
+  <li>Address: Sta. Rosa City, Laguna, Philippines</li>
+</ul>
 
-  <h2 id="misc"><span class="legal-num">16</span>General</h2>
-  <ul>
-    <li><strong>Entire agreement.</strong> These Terms and the <a href="privacy.html">Privacy Policy</a> are the entire agreement between you and us regarding the Service.</li>
-    <li><strong>Severability.</strong> If any provision is found unenforceable, the remaining provisions stay in effect.</li>
-    <li><strong>No waiver.</strong> Our failure to enforce a provision is not a waiver of it.</li>
-    <li><strong>Assignment.</strong> You may not assign these Terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets.</li>
-    <li><strong>Notices.</strong> We may provide notices to you by email or within the Service.</li>
-  </ul>
-
-  <h2 id="contact"><span class="legal-num">17</span>Contact</h2>
-  <p>Questions about these Terms? Contact us:</p>
-  <ul>
-    <li><strong>Pace Lodgix</strong> &mdash; operated by Charlene Pace, sole proprietor</li>
-    <li>Email: <a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a></li>
-    <li>Address: Sta. Rosa City, Laguna, Philippines</li>
-  </ul>
-
-  <a class="legal-back" href="index.html">&larr; Back to home</a>
-
+<div class="legal-end"><a href="privacy.html">Privacy Policy</a><a href="index.html">Back to home</a></div>
 </article>
 </main>
 
-<!-- .footer--minimal replaces three inline style declarations that used to
-     live on the div below, see the modifier in styles.css. -->
-<footer class="footer footer--minimal">
-  <div class="footer-bottom">
-    <p>© 2026 Pace Lodgix. All Rights Reserved.</p>
-    <nav>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-brand">
+      <div class="row"><img class="mark" src="assets/logo-mark.png" alt="" width="37" height="32"><img class="word" src="assets/wordmark-white.png" alt="Pace Lodgix" width="87" height="17"></div>
+      <p class="tagline">Refined Stays. Premium Management.</p>
+    </div>
+    <div class="ftr-cols">
+      <div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#showcase">Product</a></li><li><a href="index.html#automation">Automation</a></li><li><a href="index.html#pricing">Pricing</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#cta">Book a demo</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="https://app.pacelodgix.com/">Sign in</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hello@pacelodgix.com">hello@pacelodgix.com</a></li></ul></div>
+    </div>
+    <div class="ftr-base"><span>&copy; 2026 Pace Lodgix. All Rights Reserved.</span><span class="ftr-legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></span></div>
   </div>
 </footer>
 
-<a class="chat-fab" href="https://m.me/pacedigitalworks" target="_blank" rel="noopener"
-   aria-label="Chat with us on Messenger">
-  <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false">
-    <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88c.17-.07.36-.09.53-.04 1.03.28 2.12.44 3.24.44 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm-6.01 12.54 2.94-4.66c.47-.74 1.47-.93 2.18-.4l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.18.69.63l-2.94 4.66c-.47.74-1.47.93-2.18.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63Z"/>
-  </svg>
-  <span class="chat-fab-label">Chat with us</span>
-</a>
-
-<script src="nav.js"></script>
+<a class="chatfab" href="https://m.me/pacedigitalworks" target="_blank" rel="noopener">Chat with us</a>
+<script src="legal.js"></script>
 <script src="lenis.min.js"></script>
 <script src="smooth-scroll.js"></script>
 </body>
