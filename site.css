@@ -553,6 +553,12 @@ section { padding-block: 64px; }
 .plan li::before { content: "\2713"; color: var(--forest); font-weight: 800; }
 .plan .alt { font-size: .84rem; color: var(--muted); text-align: center; }
 .plan .alt a { color: var(--forest); font-weight: 650; }
+/* The one optional add-on, under the plans (30 Dec 2026) */
+.addon { margin-top: 14px; padding: 20px 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.addon h3 { font-size: 1.05rem; }
+.addon p { color: var(--muted); font-size: .94rem; }
+.addon .addon-price { white-space: nowrap; }
+.addon .addon-price b { color: var(--forest); font-size: 1.5rem; font-weight: 780; letter-spacing: -0.03em; }
 .paystrip { margin-top: 24px; display: grid; gap: 10px; justify-items: center; text-align: center; }
 .paystrip .logos span { font-size: .84rem; padding: 6px 12px; }
 .paystrip p { color: var(--muted); font-size: .84rem; max-width: 620px; }
