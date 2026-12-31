@@ -28,14 +28,17 @@
    See PAYMENT-SETUP.md for the dashboard steps.
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* 31 Dec 2026: both yearly links are taken out. They charged 3,999 and 9,990
+   while the page says 3,990 and 5,990. Put new ones in only after opening each
+   PayMongo page and reading the amount on it. */
 const PAYMENT_LINKS = {
   starter: {
     monthly: '',   // not self-serve, see "HOW THIS IS WIRED" above
-    yearly:  'https://pm.link/org-iivtzN68pxjrV8aSPDpwYBYN/NYAnOqk',
+    yearly:  '',
   },
   growth: {
     monthly: '',
-    yearly:  'https://pm.link/org-iivtzN68pxjrV8aSPDpwYBYN/zUMhAWk',
+    yearly:  '',
   },
 };
 
